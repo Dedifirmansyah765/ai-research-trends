@@ -12,7 +12,7 @@ const en = {
   fc: [['Prophet', 'Additive model with trend and seasonal components. The main model in the study.'], ['Naive', 'Repeats the last observed value. A simple baseline.'], ['ARIMA', 'Classical statistical model, used for comparison.'], ['ETS (damped trend)', 'Used for the overall yearly forecast of AI publications.']],
   evH: 'Evaluation', ev: [['Topic coherence', 'How semantically related the top words of a topic are. Higher is better.'], ['Topic diversity', 'The share of unique words across topics. Higher means less overlap.'], ['MAE', 'Mean absolute error: the average size of forecast errors. Lower is better.'], ['RMSE', 'Root mean squared error: like MAE but penalizes large errors more. Lower is better.']],
   limH: 'Limitations', lim: ['Only abstracts are analyzed, not full texts, and only the five AI categories.', 'A large share of recent articles (about 44% in 2026) is marked as noise and belongs to no topic.', 'Momentum describes change in a topic\'s share of all AI articles, not a certainty about absolute counts.', 'Forecasts are statistical scenarios; they can underestimate sudden surges and cannot predict topics that do not exist yet.', '2026 covers only January–October.'],
-  trH: 'Data transparency', tr: { ver: 'Dataset', upd: 'Last update', cov: 'Coverage', ai: 'AI articles', top: 'Topics', tm: 'first model', te: 'emerging model' },
+  trH: 'Data transparency', tr: { ver: 'Dataset', all: 'Articles in dataset (all fields)', upd: 'Last update', cov: 'Coverage', ai: 'AI articles', top: 'Topics', tm: 'first model', te: 'emerging model' },
   refH: 'References',
 }
 const id: typeof en = {
@@ -29,7 +29,7 @@ const id: typeof en = {
   fc: [['Prophet', 'Model aditif dengan komponen tren dan musiman. Model utama dalam penelitian.'], ['Naive', 'Mengulang nilai terakhir. Baseline sederhana.'], ['ARIMA', 'Model statistik klasik, dipakai sebagai pembanding.'], ['ETS (tren teredam)', 'Dipakai untuk ramalan tahunan keseluruhan publikasi AI.']],
   evH: 'Evaluasi', ev: [['Koherensi topik', 'Seberapa berkaitan makna kata-kata teratas dalam sebuah topik. Lebih tinggi lebih baik.'], ['Diversitas topik', 'Proporsi kata unik pada seluruh topik. Lebih tinggi berarti tumpang tindih lebih sedikit.'], ['MAE', 'Mean absolute error: rata-rata besar galat ramalan. Lebih kecil lebih baik.'], ['RMSE', 'Root mean squared error: seperti MAE tetapi menghukum galat besar lebih berat. Lebih kecil lebih baik.']],
   limH: 'Keterbatasan', lim: ['Hanya abstrak yang dianalisis, bukan teks lengkap, dan hanya lima kategori AI.', 'Sebagian besar artikel terbaru (sekitar 44% pada 2026) ditandai noise dan tidak masuk topik mana pun.', 'Momentum menggambarkan perubahan pangsa topik terhadap seluruh artikel AI, bukan kepastian jumlah absolut.', 'Ramalan adalah skenario statistik; dapat meremehkan lonjakan mendadak dan tidak bisa memprediksi topik yang belum ada.', '2026 hanya mencakup Januari–Oktober.'],
-  trH: 'Transparansi data', tr: { ver: 'Dataset', upd: 'Pembaruan terakhir', cov: 'Cakupan', ai: 'Artikel AI', top: 'Topik', tm: 'model pertama', te: 'model topik baru' },
+  trH: 'Transparansi data', tr: { ver: 'Dataset', all: 'Artikel dalam dataset (semua bidang)', upd: 'Pembaruan terakhir', cov: 'Cakupan', ai: 'Artikel AI', top: 'Topik', tm: 'model pertama', te: 'model topik baru' },
   refH: 'Referensi',
 }
 export const TXT = { en, id }

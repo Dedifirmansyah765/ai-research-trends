@@ -19,7 +19,8 @@ export default function About() {
   const P = ({ children }: { children: string }) => <p className="mt-2 max-w-3xl text-slate2 dark:text-slate-300">{children}</p>
   const meta: string[][] = m ? [
     [T.tr.ver, m.dataset_version ?? '–'], [T.tr.upd, m.last_updated ? new Date(m.last_updated).toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric' }) : '–'],
-    [T.tr.cov, `${m.coverage_start ?? ''}–${m.coverage_end ?? ''}`], [T.tr.ai, m.total_ai_articles != null ? m.total_ai_articles.toLocaleString(loc) : '–'],
+    [T.tr.cov, `${m.coverage_start ?? ''}–${m.coverage_end ?? ''}`],
+    ...(m.total_articles != null ? [[T.tr.all, m.total_articles.toLocaleString(loc)]] : []), [T.tr.ai, m.total_ai_articles != null ? m.total_ai_articles.toLocaleString(loc) : '–'],
     [T.tr.top, m.total_topics != null ? `${m.total_topics} (${m.topics_legacy_model ?? '–'} ${T.tr.tm} + ${m.topics_emerging_model ?? '–'} ${T.tr.te})` : '–'],
   ] : []
   return (
