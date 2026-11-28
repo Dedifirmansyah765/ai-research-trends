@@ -10,7 +10,7 @@ import type { Metadata, YearlyStats } from '../../types'
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
     <div className="px-5 py-4 first:pl-0">
-      <dd className="text-2xl font-semibold tabular-nums sm:text-3xl">{value}</dd>
+      <dd className="text-xl font-semibold tabular-nums sm:text-2xl xl:text-3xl">{value}</dd>
       <dt className="mt-1 text-sm text-slate2 dark:text-slate-400">{label}</dt>
     </div>
   )
@@ -31,7 +31,7 @@ export default function Overview() {
   const m = meta.data
   const end = m?.coverage_end?.match(/^(\d{4})-(\d{2})/)
   const endMonth = end ? new Date(+end[1], +end[2] - 1, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) : ''
-  const updated = m?.last_updated ? new Date(m.last_updated).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' }) : '–'
+  const updated = m?.last_updated ? new Date(m.last_updated).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' }) : '–'
   const approx = m?.total_ai_articles ? `${Math.floor(m.total_ai_articles / 1000)}K+` : '…'
 
   const status = !firebaseConfigured ? t('state.noconfig') : years.error || meta.error ? t('state.error') : null
@@ -59,9 +59,10 @@ export default function Overview() {
           {status ? <p role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200">{status}</p>
             : years.loading ? <div className="h-[340px] animate-pulse rounded-md bg-slate-200 dark:bg-slate-800 sm:h-[400px]" aria-busy="true" />
             : points.length === 0 ? <p className="text-slate2">{t('state.empty')}</p>
-            : <GrowthChart data={points} unit={t('growth.articles')} partialLabel={t('growth.partial', { m: endMonth })} />}
+            : <><GrowthChart data={points} unit={t('growth.articles')} partialLabel={t('growth.partial', { m: endMonth })} /><p className="mt-2 text-sm text-slate2 dark:text-slate-400"><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-amber-500" aria-hidden />2026: {t('growth.partial', { m: endMonth })}</p></>}
         </div>
       </section>
     </div>
   )
 }
+// PATCH_UI_V1

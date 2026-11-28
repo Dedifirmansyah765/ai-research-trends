@@ -56,7 +56,8 @@ export default function Categories() {
                 {[false, true].map((p) => <button key={String(p)} aria-pressed={percent === p} onClick={() => setPercent(p)}
                   className={`rounded-full border px-3 py-1 text-sm ${percent === p ? 'border-brand bg-brand text-white' : 'border-slate-300 dark:border-slate-600'}`}>{t(p ? 'cat.mode.share' : 'cat.mode.count')}</button>)}</div></div>
             <div className="mt-3"><CategoriesChart years={shown} series={series} percent={percent} /></div>
-            <p className="mt-2 text-sm text-slate2 dark:text-slate-400">{t('tr.partialNote')}</p></section>
+            <p className="mt-2 text-sm text-slate2 dark:text-slate-400">{t('tr.partialNote')}</p>
+            <p className="mt-2 max-w-3xl text-sm text-slate2 dark:text-slate-400">{t('cat.note')}</p></section>
 
           <section className="mt-10" aria-labelledby="c3"><h2 id="c3" className="text-xl font-semibold">{t('cat.table')}</h2>
             <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[30rem] text-left text-sm">
