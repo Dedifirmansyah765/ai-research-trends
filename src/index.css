@@ -1,0 +1,5 @@
+@import '@fontsource-variable/inter';
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply bg-mist text-navy antialiased dark:bg-navy dark:text-slate-100; }
+:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
