@@ -2,13 +2,17 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "public": { ".read": true, ".write": false },
-    "summary": { ".read": true }, "ai_tahunan": { ".read": true },
-    "category_counts": { ".read": true }, "topics": { ".read": true },
-    "topik_baru_seri": { ".read": true }, "ramalan_total": { ".read": true },
-    "validasi": { ".read": true }, "momentum": { ".read": true },
-    "topik_baru": { ".read": true }, "evaluasi": { ".read": true },
-    "meta": { ".read": true },
-    "_comment": "Node lama (selain public) hanya dibaca selama masa transisi; hapus setelah frontend baru live. Admin SDK melewati rules."
+    "public": { ".read": true },
+    "summary": { ".read": true },
+    "ai_tahunan": { ".read": true },
+    "category_counts": { ".read": true },
+    "topics": { ".read": true },
+    "topik_baru_seri": { ".read": true },
+    "ramalan_total": { ".read": true },
+    "validasi": { ".read": true },
+    "momentum": { ".read": true },
+    "topik_baru": { ".read": true },
+    "evaluasi": { ".read": true },
+    "meta": { ".read": true }
   }
 }
