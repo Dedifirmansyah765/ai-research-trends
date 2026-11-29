@@ -1,5 +1,5 @@
-import { useState, type ReactNode, type FormEvent } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useState, type ReactNode, type FormEvent } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { BarChart3, Compass, Info, LayoutDashboard, Layers, Menu, Moon, Search, Sun, TrendingUp, X } from 'lucide-react'
 import { useI18n, type Key } from '../../i18n'
 import { useTheme } from '../../contexts/Theme'
@@ -37,6 +37,11 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const nav = useNavigate()
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const item = NAV.find((n) => n.to !== '/' && (pathname === n.to || pathname.startsWith(n.to + '/')))
+    document.title = item ? `${t(item.key)} · AI Research Trends` : 'AI Research Trends'
+  }, [pathname, t])
   const submit = (e: FormEvent) => { e.preventDefault(); nav(`/topics${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`) }
 
   return (
