@@ -12,7 +12,9 @@ Proyek penelitian Kelompok 8, Program Studi S1 Teknik Informatika, Universitas N
 | Database Firebase Realtime (struktur `public/`), aturan keamanan, backup sebelum migrasi | Selesai |
 | Skrip analisis lokal (momentum seluruh topik, statistik kategori) dan migrasi ke Firebase | Selesai |
 | Deploy ke Cloudflare (build otomatis dari GitHub) | Build berhasil; verifikasi halaman online dilakukan pemilik proyek |
-| Pipeline pembaruan bulanan dari arXiv API + GitHub Actions | **Belum diimplementasikan** |
+| Pipeline pembaruan bulanan dari arXiv API (dijalankan dari komputer pemilik, lihat `docs/MONTHLY_UPDATE.md`) | Selesai dan diuji pada data asli |
+| GitHub Actions: pengujian otomatis dan Issue pengingat bulanan | Ditulis; belum terbukti berjalan di GitHub |
+| Pembaruan penuh otomatis di GitHub Actions | Tidak dilakukan (data dan model tidak ada di GitHub) |
 | Peta topik UMAP dan contoh artikel representatif per topik | **Belum ada** (datanya belum disimpan di Firebase) |
 
 ## Arsitektur
@@ -43,6 +45,10 @@ Prasyarat: Node.js 20 atau lebih baru.
 2. Salin `.env.example` menjadi `.env`, lalu isi dengan konfigurasi Web App dari Firebase Console (Project settings, Your apps). Jangan commit `.env`.
 3. `npm run dev`, lalu buka `http://localhost:5173`.
 4. `npm run build` untuk build produksi (hasil di `dist`).
+
+## Pembaruan bulanan
+
+Lihat `docs/MONTHLY_UPDATE.md`. Ringkasnya: `scripts\run_monthly.ps1` untuk uji coba, `scripts\run_monthly.ps1 -Publish` untuk menerbitkan.
 
 ## Memperbarui data secara manual
 

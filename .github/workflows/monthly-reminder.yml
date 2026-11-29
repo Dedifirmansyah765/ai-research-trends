@@ -1,0 +1,25 @@
+name: Monthly update reminder
+
+# Pembaruan data dijalankan dari komputer pemilik proyek (data dan model tidak ada di GitHub).
+# Workflow ini hanya membuat Issue pengingat setiap bulan; tidak mengakses Firebase atau data penelitian.
+on:
+  schedule:
+    - cron: "0 2 3 * *"   # tanggal 3 tiap bulan, 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buat Issue pengingat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Pembaruan data bulanan $(date -u +%Y-%m)" \
+            --body-file .github/monthly_update_checklist.md
