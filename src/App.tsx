@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import NotBuilt from './pages/NotBuilt'
+import PageTransition from './components/layout/PageTransition'
 
 const Overview = lazy(() => import('./pages/Overview'))
 const TopicExplorer = lazy(() => import('./pages/TopicExplorer'))
@@ -15,6 +16,7 @@ export default function App() {
   return (
     <Layout>
       <Suspense fallback={<div className="p-8 text-slate2">…</div>}>
+        <PageTransition>
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/topics" element={<TopicExplorer />} />
@@ -25,6 +27,7 @@ export default function App() {
           <Route path="/categories" element={<Categories />} />
           <Route path="*" element={<NotBuilt />} />
         </Routes>
+        </PageTransition>
       </Suspense>
     </Layout>
   )

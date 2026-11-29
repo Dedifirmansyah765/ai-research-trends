@@ -45,7 +45,7 @@ export default function Overview() {
         <Link to="/forecast" className="rounded-md border border-slate-300 px-4 py-2.5 font-medium hover:bg-white dark:border-slate-600 dark:hover:bg-slate-800">{t('hero.cta2')}</Link>
       </div>
 
-      <dl className="mt-10 grid grid-cols-2 divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700 sm:grid-cols-4 sm:divide-x">
+      <dl className="stagger mt-10 grid grid-cols-2 divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700 sm:grid-cols-4 sm:divide-x">
         <Kpi label={t('kpi.pubs')} value={m?.total_ai_articles != null ? pubs.toLocaleString(locale) : '–'} />
         <Kpi label={t('kpi.topics')} value={m?.total_topics != null ? String(topics) : '–'} />
         <Kpi label={t('kpi.period')} value={m?.coverage_start ? `${m.coverage_start}–${end?.[1] ? end[1] : ''}`.replace(/–$/, '') : '–'} />

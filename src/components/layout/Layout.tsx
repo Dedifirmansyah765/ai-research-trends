@@ -16,7 +16,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="Main" className="flex flex-col gap-1 px-3">
       {NAV.map(({ to, key, icon: Icon }) => (
         <NavLink key={to} to={to} end={to === '/'} onClick={onNavigate}
-          className={({ isActive }) => `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium ${isActive ? 'bg-brand text-white' : 'text-slate-300 hover:bg-white/10'}`}>
+          className={({ isActive }) => `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 ${isActive ? 'bg-brand text-white' : 'text-slate-300 hover:bg-white/10'}`}>
           <Icon size={18} aria-hidden /> {t(key)}
         </NavLink>
       ))}

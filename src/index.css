@@ -3,3 +3,16 @@
 body { @apply bg-mist text-navy antialiased dark:bg-navy dark:text-slate-100; }
 :focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Perpindahan halaman: masuk dari kanan (maju), dari kiri (mundur), atau naik halus (halaman dalam satu menu). */
+@keyframes page-in-x { from { opacity: 0; transform: translateX(var(--dx, 24px)); } to { opacity: 1; transform: none; } }
+@keyframes page-in-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.page-forward { --dx: 24px;  animation: page-in-x 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+.page-back    { --dx: -24px; animation: page-in-x 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+.page-up      { animation: page-in-up 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+
+/* Kemunculan berurutan untuk deretan ringkasan angka. */
+.stagger > * { animation: page-in-up 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.18s; }
