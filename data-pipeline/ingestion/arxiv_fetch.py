@@ -5,6 +5,7 @@ permintaan, maksimal 30.000 hasil per query, filter submittedDate memakai GMT (k
 Modul ini tidak melakukan apa pun saat diimpor; jaringan hanya dipakai lewat make_http_get().
 """
 import datetime as dt
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -12,7 +13,7 @@ import xml.etree.ElementTree as ET
 CATS = ("cs.AI", "cs.LG", "cs.CL", "cs.CV", "stat.ML")
 API = "https://export.arxiv.org/api/query"
 NS = {"atom": "http://www.w3.org/2005/Atom", "os": "http://a9.com/-/spec/opensearch/1.1/"}
-PAGE, CAP, MIN_ABSTRACT = 2000, 30000, 50
+PAGE, CAP, MIN_ABSTRACT = 1000, 30000, 50   # halaman 1000 (batas resmi 2000) agar tiap permintaan lebih ringan
 
 
 class ArxivError(RuntimeError):
@@ -37,8 +38,8 @@ class RateLimiter:
         self.last = self.clock()
 
 
-def make_http_get(session=None, retries=5, sleep=time.sleep):
-    """Fungsi get(params)->teks XML dengan timeout dan exponential backoff."""
+def make_http_get(session=None, retries=8, sleep=time.sleep, log=None):
+    """Fungsi get(params)->teks XML dengan timeout, exponential backoff, dan penghormatan header Retry-After."""
     import requests
     s = session or requests.Session()
     s.headers.update({"User-Agent": "ai-research-trends/0.1 (student research project)"})
@@ -46,6 +47,7 @@ def make_http_get(session=None, retries=5, sleep=time.sleep):
     def get(params):
         err = None
         for i in range(retries):
+            wait = min(300, 10 * 2 ** i)
             try:
                 r = s.get(API, params=params, timeout=60)
                 if r.status_code == 200:
@@ -53,9 +55,14 @@ def make_http_get(session=None, retries=5, sleep=time.sleep):
                 err = f"HTTP {r.status_code}"
                 if r.status_code not in (429, 500, 502, 503, 504):
                     raise ArxivError(err)
+                ra = (getattr(r, "headers", None) or {}).get("Retry-After", "")
+                if str(ra).replace(".", "", 1).isdigit():
+                    wait = min(600, max(wait, float(ra)))
             except (requests.ConnectionError, requests.Timeout) as ex:
                 err = repr(ex)
-            sleep(min(300, 10 * 2 ** i))
+            if log and i < retries - 1:
+                log(f"arXiv menjawab {err}; menunggu {wait:.0f} detik lalu mencoba lagi ({i + 1}/{retries})")
+            sleep(wait)
         raise ArxivError(f"gagal setelah {retries} percobaan: {err}")
     return get
 
@@ -104,12 +111,25 @@ def iter_windows(start, end, days=7):
         a = b
 
 
-def fetch_window(start, end, get, limiter, page=PAGE):
+def fetch_window(start, end, get, limiter, page=PAGE, cache_dir=None):
+    """Jika cache_dir diberi, setiap halaman yang berhasil disimpan; run ulang memakainya dan tidak mengunduh lagi."""
     q, res, offset = build_query(start, end), [], 0
     while True:
-        limiter.wait()
-        total, recs = parse_feed(get({"search_query": q, "start": offset, "max_results": page,
-                                       "sortBy": "submittedDate", "sortOrder": "ascending"}))
+        cf = None
+        if cache_dir:
+            os.makedirs(cache_dir, exist_ok=True)
+            cf = os.path.join(cache_dir, f"{start:%Y%m%d%H%M}_{end:%Y%m%d%H%M}_{offset}_{page}.xml")
+        if cf and os.path.exists(cf):
+            with open(cf, encoding="utf-8") as fh:
+                total, recs = parse_feed(fh.read())
+        else:
+            limiter.wait()
+            text = get({"search_query": q, "start": offset, "max_results": page,
+                        "sortBy": "submittedDate", "sortOrder": "ascending"})
+            total, recs = parse_feed(text)
+            if cf:
+                with open(cf, "w", encoding="utf-8") as fh:
+                    fh.write(text)
         if total > CAP:
             raise WindowTooLarge(f"{total} hasil melebihi batas {CAP}; perkecil jendela waktu")
         res += recs
@@ -121,11 +141,11 @@ def fetch_window(start, end, get, limiter, page=PAGE):
     return res
 
 
-def fetch_new(since, until, get, limiter, window_days=7, known_ids=()):
+def fetch_new(since, until, get, limiter, window_days=7, known_ids=(), page=PAGE, cache_dir=None):
     """Semua artikel AI baru antara since dan until (GMT), tanpa id yang sudah ada."""
     allrecs = []
     for a, b in iter_windows(since, until, window_days):
-        allrecs += fetch_window(a, b, get, limiter)
+        allrecs += fetch_window(a, b, get, limiter, page, cache_dir)
     known = set(known_ids)
     return [r for r in clean_records(allrecs) if r["id"] not in known]
 

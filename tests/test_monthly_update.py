@@ -48,7 +48,7 @@ def new_rec(i, y=2023, m=3, day=10):
 
 def args(src, **kw):
     d = dict(source=src, work_dir=os.path.join(src, "runs"), since="2023-03-01", until="2023-04-15", overlap_days=3,
-             dry_run=False, confirm_backup=True, publish=True, accept_revisions=False, force=False, dataset_version="v-test")
+             dry_run=False, retries=3, page_size=1000, confirm_backup=True, publish=True, accept_revisions=False, force=False, dataset_version="v-test")
     d.update(kw)
     return argparse.Namespace(**d)
 

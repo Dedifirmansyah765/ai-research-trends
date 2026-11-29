@@ -77,7 +77,9 @@ def run(a, deps=None):
     # 2: ambil artikel baru
     since = dt.datetime.strptime(a.since, "%Y-%m-%d") if a.since else F.watermark(db, a.overlap_days)
     until = dt.datetime.strptime(a.until, "%Y-%m-%d") if a.until else deps.get("now", dt.datetime.utcnow().replace(second=0, microsecond=0))
-    fetch = deps.get("fetch") or (lambda s, u: F.fetch_new(s, u, F.make_http_get(), F.RateLimiter(3.0)))
+    fetch = deps.get("fetch") or (lambda s, u: F.fetch_new(
+        s, u, F.make_http_get(retries=a.retries, log=log), F.RateLimiter(3.0), page=a.page_size,
+        cache_dir=os.path.join(a.work_dir, "fetch_cache")))
     recs = fetch(since, until)
     log(f"arXiv mengembalikan {len(recs)} artikel AI untuk {since:%Y-%m-%d} sampai {until:%Y-%m-%d}")
     report["fetched"] = len(recs)
@@ -201,6 +203,8 @@ def parse_args(argv=None):
     p.add_argument("--since")
     p.add_argument("--until")
     p.add_argument("--overlap-days", type=int, default=3)
+    p.add_argument("--retries", type=int, default=8, help="percobaan ulang saat arXiv membatasi (429/5xx)")
+    p.add_argument("--page-size", type=int, default=1000, help="hasil per permintaan (maks resmi 2000)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--confirm-backup", action="store_true")
     p.add_argument("--publish", action="store_true")

@@ -92,5 +92,46 @@ class T(unittest.TestCase):
         self.assertEqual([r["id"] for r in out], ["n1"])
 
 
+
+
+class T2(unittest.TestCase):
+    def test_retry_after_header_and_log(self):
+        class R:
+            def __init__(self, code, headers=None):
+                self.status_code, self.headers, self.text = code, headers or {}, feed([entry("2611.00001")], 1)
+
+        class S:
+            headers = {}
+
+            def __init__(self):
+                self.rs = [R(429, {"Retry-After": "45"}), R(429), R(200)]
+
+            def get(self, url, params=None, timeout=None):
+                return self.rs.pop(0)
+        waits, msgs = [], []
+        out = A.make_http_get(S(), retries=5, sleep=waits.append, log=msgs.append)({})
+        self.assertIn("2611.00001", out)
+        self.assertEqual(waits, [45.0, 20])           # Retry-After dihormati bila lebih besar dari backoff
+        self.assertEqual(len(msgs), 2)
+
+    def test_cache_reuses_downloads(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        lim = A.RateLimiter(0, sleep=lambda s: None)
+        calls = []
+
+        def get(p):
+            calls.append(p["start"])
+            return feed([entry("c1"), entry("c2")], 2)
+        w = (dt.datetime(2026, 11, 1), dt.datetime(2026, 11, 8))
+        r1 = A.fetch_window(*w, get, lim, page=2, cache_dir=d)
+
+        def boom(p):
+            raise AssertionError("tidak boleh mengunduh lagi")
+        r2 = A.fetch_window(*w, boom, lim, page=2, cache_dir=d)
+        self.assertEqual([r["id"] for r in r1], [r["id"] for r in r2])
+        self.assertEqual(calls, [0])
+
+
 if __name__ == "__main__":
     unittest.main()
