@@ -9,7 +9,7 @@ import type { Metadata, YearlyStats } from '../../types'
 
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
-    <div className="px-5 py-4 first:pl-0">
+    <div className="py-4 pl-0 pr-3 sm:px-5 sm:first:pl-0">
       <dd className="text-xl font-semibold tabular-nums sm:text-2xl xl:text-3xl">{value}</dd>
       <dt className="mt-1 text-sm text-slate2 dark:text-slate-400">{label}</dt>
     </div>

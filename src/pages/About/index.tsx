@@ -7,7 +7,7 @@ import { REFS, TXT } from './content'
 
 function Defs({ items }: { items: string[][] }) {
   return <dl className="mt-3 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
-    {items.map(([k, v]) => <div key={k} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]"><dt className="font-medium">{k}</dt><dd className="text-slate2 dark:text-slate-300">{v}</dd></div>)}</dl>
+    {items.map(([k, v]) => <div key={k} className="grid gap-1 py-3 sm:grid-cols-[14rem_1fr] sm:gap-x-4"><dt className="font-medium">{k}</dt><dd className="text-slate2 dark:text-slate-300">{v}</dd></div>)}</dl>
 }
 
 export default function About() {

@@ -16,3 +16,6 @@ body { @apply bg-mist text-navy antialiased dark:bg-navy dark:text-slate-100; }
 .stagger > *:nth-child(2) { animation-delay: 0.06s; }
 .stagger > *:nth-child(3) { animation-delay: 0.12s; }
 .stagger > *:nth-child(4) { animation-delay: 0.18s; }
+
+/* Pengaman: halaman tidak boleh bergulir ke samping di layar sempit. */
+body { overflow-x: clip; }
