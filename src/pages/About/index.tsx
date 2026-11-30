@@ -36,6 +36,7 @@ export default function About() {
       <H id="a6">{T.topicH}</H><P>{T.topicIntro}</P><Defs items={T.topic} />
       <H id="a7">{T.fcH}</H><P>{T.fcIntro}</P><Defs items={T.fc} />
       <H id="a8">{T.evH}</H><Defs items={T.ev} />
+      <H id="a8b">{T.qualH}</H><P>{T.qualIntro}</P><Defs items={T.qual} />
       <H id="a9">{T.limH}</H><ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-slate2 dark:text-slate-300">{T.lim.map((x) => <li key={x}>{x}</li>)}</ul>
       {meta.length > 0 && (<><H id="a10">{T.trH}</H><Defs items={meta} /></>)}
       <H id="a11">{T.refH}</H>

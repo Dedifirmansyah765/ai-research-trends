@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://ai-research-trends.k8-289349331.workers.dev/sitemap.xml

@@ -1,5 +1,7 @@
 # AI Research Trends
 
+Website: https://ai-research-trends.k8-289349331.workers.dev
+
 Platform interaktif untuk menjelajahi perkembangan penelitian Artificial Intelligence dari metadata dan abstrak arXiv: 396 topik hasil BERTopic, pertumbuhan publikasi per tahun dan per kategori, momentum topik, serta skenario ramalan statistik 2026–2028.
 
 Proyek penelitian Kelompok 8, Program Studi S1 Teknik Informatika, Universitas Negeri Surabaya (Dedi Firmansyah, Priyo Prakuso, Tabligh Akbar). Situs ini **bukan** layanan resmi arXiv atau Cornell University.
