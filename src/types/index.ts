@@ -15,3 +15,4 @@ export interface TopicDetail {
   yearly?: Record<string, number>
   momentum?: { direction: Momentum; share_change_pp?: number | null; articles_12m?: number }
 }
+export interface TopicExample { id: string; title: string; created: string }

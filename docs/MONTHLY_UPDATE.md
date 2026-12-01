@@ -32,6 +32,8 @@ Pesan `DIBATALKAN:` berarti gerbang bekerja, bukan kerusakan. Jangan jalankan ul
 
 - Hanya **bulan yang sudah lengkap** dihitung. Artikel bulan berjalan disimpan di database tetapi baru masuk statistik setelah bulan berikutnya mulai.
 - Jika proses berhenti **setelah** data masuk database tetapi **sebelum** penerbitan, jalankan ulang dengan `--force`. Tanpa itu pipeline menjawab "tidak ada artikel baru" dan tidak menerbitkan.
+- Contoh artikel per topik (`public/topic_examples`) tidak diperbarui otomatis. Segarkan sesekali dengan `data-pipeline\analysis\export_topic_examples.py` lalu `data-pipeline\publish\publish_topic_examples.py`.
+- `migrate_to_public.py` menimpa seluruh node `public/`, termasuk `topic_examples`; jangan dipakai setelah contoh artikel terbit.
 - Node `public/forecasts` (ramalan, backtest, validasi) tidak diubah oleh pembaruan bulanan. Ramalan hanya diperbarui lewat proses penelitian yang disengaja.
 - Jika arXiv menjawab 429, pipeline menunggu dan mencoba lagi (hormati `Retry-After`); unduhan yang berhasil disimpan di `fetch_cache` dan dipakai ulang.
 

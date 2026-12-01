@@ -5,13 +5,14 @@ import { useI18n } from '../../i18n'
 import { useNode } from '../../hooks/useNode'
 import GrowthChart, { type YearPoint } from '../../components/charts/GrowthChart'
 import { MomentumChip, topicName } from '../../components/topics/parts'
-import type { TopicDetail as Detail, TopicIndexItem } from '../../types'
+import type { TopicDetail as Detail, TopicExample, TopicIndexItem } from '../../types'
 
 export default function TopicDetail() {
   const { id = '' } = useParams()
   const { t, lang } = useI18n()
   const idx = useNode<TopicIndexItem>(`public/topic_index/${id}`)
   const det = useNode<Detail>(`public/topic_details/${id}`)
+  const ex = useNode<TopicExample[]>(`public/topic_examples/${id}`)
   const it = idx.data
   const points: YearPoint[] = useMemo(() => {
     const y = det.data?.yearly ?? {}
@@ -47,6 +48,16 @@ export default function TopicDetail() {
           <p className="mt-2 max-w-2xl text-sm text-slate2 dark:text-slate-400">{t('topic.shareNote')}</p>
           <section className="mt-8" aria-labelledby="yr"><h2 id="yr" className="text-xl font-semibold">{t('topic.yearly')}</h2>
             <div className="mt-3">{points.length ? <GrowthChart data={points} unit={t('growth.articles')} partialLabel={t('growth.partial', { m: '2026-10' })} /> : <p className="text-slate2">{t('state.empty')}</p>}</div></section>
+          {Array.isArray(ex.data) && ex.data.length > 0 && (
+            <section className="mt-8" aria-labelledby="exs"><h2 id="exs" className="text-xl font-semibold">{t('topic.examples')}</h2>
+              <p className="mt-1 max-w-3xl text-sm text-slate2 dark:text-slate-400">{t('topic.examplesNote')}</p>
+              <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+                {ex.data.map((e) => (
+                  <li key={e.id} className="py-3">
+                    <a href={`https://arxiv.org/abs/${e.id}`} target="_blank" rel="noreferrer" className="font-medium text-brand hover:underline dark:text-brand-light">{e.title}</a>
+                    <div className="text-sm text-slate2 dark:text-slate-400">arXiv:{e.id} · {(e.created || '').slice(0, 7)}</div>
+                  </li>))}
+              </ul></section>)}
         </>)}
     </div>
   )

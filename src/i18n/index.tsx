@@ -45,6 +45,7 @@ const en = {
   'cat.dist': 'Distribution (1992–2026)', 'cat.evo': 'Category trends by year', 'cat.mode.count': 'Articles', 'cat.mode.share': 'Share of year', 'cat.table': 'Category statistics',
   'cat.col.cat': 'Category', 'cat.col.total': 'Articles', 'cat.col.share': 'Share of AI articles', 'cat.col.latest': 'Articles in {y}', 'cat.none': 'Category statistics have not been published yet.',
   'cat.note': 'Category counts depend on how authors and arXiv assign cross-lists. arXiv\'s classification guide says papers with stat.ML as primary category are cross-listed to cs.LG automatically, but not the other way around. This may contribute to the drop in stat.ML after 2020, so it should not be read as falling research interest. The exact cause has not been verified in this study.',
+  'topic.examples': 'Example articles', 'topic.examplesNote': 'Articles from 2023–2026 assigned to this topic: the highest topic-membership strength for first-model topics, the most recent for emerging topics. They illustrate the topic and are not a ranking of importance.',
   'notbuilt': 'This page is built in the next step.', 'theme': 'Toggle theme', 'lang': 'Language',
 }
 const id: typeof en = {
@@ -92,6 +93,7 @@ const id: typeof en = {
   'cat.dist': 'Sebaran (1992–2026)', 'cat.evo': 'Tren kategori per tahun', 'cat.mode.count': 'Artikel', 'cat.mode.share': 'Porsi per tahun', 'cat.table': 'Statistik kategori',
   'cat.col.cat': 'Kategori', 'cat.col.total': 'Artikel', 'cat.col.share': 'Porsi artikel AI', 'cat.col.latest': 'Artikel {y}', 'cat.none': 'Statistik kategori belum dipublikasikan.',
   'cat.note': 'Jumlah per kategori dipengaruhi cara penulis dan arXiv memberi kategori silang (cross-list). Panduan klasifikasi arXiv menyebut artikel dengan stat.ML sebagai kategori utama otomatis ikut masuk cs.LG, tetapi tidak sebaliknya. Hal ini dapat ikut menjelaskan turunnya stat.ML setelah 2020, sehingga tidak boleh dibaca sebagai turunnya minat riset. Penyebab pastinya belum diverifikasi dalam penelitian ini.',
+  'topic.examples': 'Contoh artikel', 'topic.examplesNote': 'Artikel 2023–2026 yang masuk topik ini: kekuatan keanggotaan topik tertinggi untuk topik model pertama, yang terbaru untuk topik baru. Contoh ini menggambarkan topik, bukan peringkat kepentingan.',
   'notbuilt': 'Halaman ini dibangun pada tahap berikutnya.', 'theme': 'Ganti tema', 'lang': 'Bahasa',
 }
 export type Key = keyof typeof en
