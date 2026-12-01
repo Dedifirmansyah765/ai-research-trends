@@ -8,6 +8,8 @@ Proyek penelitian Kelompok 8, Program Studi S1 Teknik Informatika, Universitas N
 
 ## Status
 
+Rincian terverifikasi, hasil pengujian, dan koreksi untuk naskah: `docs/STATUS.md`.
+
 | Bagian | Status |
 |---|---|
 | Frontend 6 halaman (Overview, Research Trends, Categories, Topic Explorer + Topic Detail, Forecast, About), tema terang/gelap, bahasa EN/ID | Selesai |
