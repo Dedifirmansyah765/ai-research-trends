@@ -1,6 +1,6 @@
 # Status Proyek AI Research Trends
 
-Per 1 Desember 2026. Dokumen ini hanya memuat hal yang sudah dibuktikan lewat uji, pemeriksaan data asli, atau tampilan website online. Hal yang belum dibuktikan ditulis sebagai belum.
+Per 2 Desember 2026. Dokumen ini hanya memuat hal yang sudah dibuktikan lewat uji, pemeriksaan data asli, atau tampilan website online. Hal yang belum dibuktikan ditulis sebagai belum.
 
 Website: https://ai-research-trends.k8-289349331.workers.dev
 Repository: https://github.com/Dedifirmansyah765/ai-research-trends
@@ -13,6 +13,7 @@ Repository: https://github.com/Dedifirmansyah765/ai-research-trends
 | Data asli dari Firebase: 631.094 artikel AI, 396 topik (221 model pertama + 175 topik baru), 1992 sampai Oktober 2026 | Cocok di Overview, About, dan alat pembanding Firebase |
 | Total dataset 3.252.452 artikel (snapshot Kaggle v312) | Hitungan baris berkas snapshot |
 | Struktur `public/` di Firebase dan aturan keamanan (baca publik, tulis ditolak) | Uji Rules playground dan uji langsung (akar `Permission denied`, `public/metadata.json` terbaca) |
+| Contoh artikel per topik: 3 artikel per topik untuk 396 topik (1.188 artikel, 2023 sampai Oktober 2026), tampil di Topic Detail dengan tautan ke arXiv | Dijalankan pada data asli dan terlihat di website online |
 | Pipeline pembaruan bulanan: arXiv API, penetapan topik dua tahap, tambah ke SQLite atomik dengan cadangan, deret bulanan, momentum, kategori, penerbitan ke Firebase | Dijalankan pada data asli (29 November 2026): 6.090 artikel baru diproses dan diterbitkan |
 | GitHub: riwayat commit, CI (uji Python dan build frontend), Issue pengingat bulanan | CI hijau di GitHub. Pengingat bulanan ditulis; belum terbukti berjalan pada jadwalnya |
 | Hosting Cloudflare dengan build otomatis dari GitHub | Build berhasil dan versi online terverifikasi |
@@ -20,15 +21,15 @@ Repository: https://github.com/Dedifirmansyah765/ai-research-trends
 
 ## 2. Hasil pengujian
 
-- 33 uji unit Python lulus di komputer pemilik proyek dan di GitHub CI.
+- 36 uji unit Python lulus di komputer pemilik proyek (33 uji sebelumnya juga lulus di GitHub CI).
 - Gerbang regresi pada data asli: deret bulanan 2023-01 sampai 2026-10 dihitung ulang dari `arxiv_new.db`, selisih 0 terhadap `deret_bulanan_1992_2026.csv`.
 - Statistik kategori: total artikel unik 631.094, sama dengan total artikel AI. Uji penjaga mencegah filter abstrak hilang lagi.
 - Alat pembanding Firebase: 396 topik dan statistik tahunan hasil susunan lokal sama dengan yang tayang (0 selisih).
-- Belum teruji: uji beban, beberapa browser, audit aksesibilitas dan Lighthouse, dan penyebab pasti scrollbar horizontal pada tampilan sempit (hanya diberi pengaman CSS).
+- Belum teruji: uji beban, beberapa browser, audit aksesibilitas dan Lighthouse, dan penyebab pasti scrollbar horizontal pada tampilan sempit. Setelah pengaman CSS ditambahkan, pemilik proyek melaporkan scrollbar itu tidak lagi muncul; penyebabnya tidak diselidiki.
 
 ## 3. Belum atau tidak dilakukan
 
-- Peta topik UMAP dan contoh artikel per topik. Koordinat dan arXiv ID per topik belum ada di Firebase.
+- Peta topik UMAP. Pusat topik hanya tersedia untuk 221 topik model pertama, tidak untuk 175 topik baru.
 - Pembaruan penuh otomatis di GitHub Actions. Tidak mungkin tanpa memindahkan database dan model ke luar komputer pemilik. Pengganti: skrip satu perintah dan Issue pengingat.
 - Peramalan ulang tiap bulan. Node `forecasts` hanya diubah lewat proses penelitian yang disengaja.
 - Pelatihan ulang model BERTopic. Sengaja tidak dilakukan tiap bulan.
@@ -60,10 +61,11 @@ Repository: https://github.com/Dedifirmansyah765/ai-research-trends
 - Kunci service account disimpan di luar proyek. Kunci lama sudah dicabut.
 - Setiap run pipeline membuat cadangan database, CSV, dan `public/` di folder `pipeline_runs`.
 - `migrate_to_public.py` menimpa seluruh node `public/`. Jangan dipakai setelah pipeline bulanan berjalan, kecuali dengan semua opsi berkas yang sama.
+- Contoh artikel per topik tidak ikut diperbarui otomatis; segarkan sesekali dengan `export_topic_examples.py` dan `publish_topic_examples.py`.
 - `NODE_VERSION` di Cloudflare masih 20; menaikkannya ke 22 opsional.
 
 ## 7. Langkah manual tersisa
 
 1. Perbarui angka di naskah (bagian 5).
-2. Jalankan pembaruan bulanan, mulai awal Januari 2027 agar data Desember masuk.
+2. Jalankan pembaruan bulanan pertama pada awal Desember 2026 (sekitar tanggal 2 sampai 3) agar data November masuk, lalu setiap awal bulan. Sebuah bulan dihitung setelah artikel bulan berikutnya muncul di database.
 3. Tutup Issue pengingat setiap bulan setelah pembaruan selesai.

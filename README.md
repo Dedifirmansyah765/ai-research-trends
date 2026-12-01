@@ -15,11 +15,12 @@ Rincian terverifikasi, hasil pengujian, dan koreksi untuk naskah: `docs/STATUS.m
 | Frontend 6 halaman (Overview, Research Trends, Categories, Topic Explorer + Topic Detail, Forecast, About), tema terang/gelap, bahasa EN/ID | Selesai |
 | Database Firebase Realtime (struktur `public/`), aturan keamanan, backup sebelum migrasi | Selesai |
 | Skrip analisis lokal (momentum seluruh topik, statistik kategori) dan migrasi ke Firebase | Selesai |
-| Deploy ke Cloudflare (build otomatis dari GitHub) | Build berhasil; verifikasi halaman online dilakukan pemilik proyek |
+| Deploy ke Cloudflare (build otomatis dari GitHub) | Selesai; halaman online sudah diperiksa |
 | Pipeline pembaruan bulanan dari arXiv API (dijalankan dari komputer pemilik, lihat `docs/MONTHLY_UPDATE.md`) | Selesai dan diuji pada data asli |
-| GitHub Actions: pengujian otomatis dan Issue pengingat bulanan | Ditulis; belum terbukti berjalan di GitHub |
+| GitHub Actions: pengujian otomatis dan Issue pengingat bulanan | Pengujian otomatis (CI) terbukti hijau; Issue pengingat belum terbukti berjalan pada jadwalnya |
 | Pembaruan penuh otomatis di GitHub Actions | Tidak dilakukan (data dan model tidak ada di GitHub) |
-| Peta topik UMAP dan contoh artikel representatif per topik | **Belum ada** (datanya belum disimpan di Firebase) |
+| Contoh artikel per topik (3 per topik, tautan ke arXiv) | Selesai dan tampil di website |
+| Peta topik UMAP | **Belum ada** (pusat topik hanya tersedia untuk 221 topik model pertama) |
 
 ## Arsitektur
 
