@@ -15,6 +15,13 @@ Pembaruan dijalankan **dari komputer pemilik proyek**, karena `arxiv_new.db`, `a
 
 Pilihan lanjutan ada di `python data-pipeline\monthly_update.py --help` (`--since`, `--until`, `--force`, `--retries`, `--page-size`, `--accept-revisions`).
 
+## Jika arXiv API menolak (HTTP 403)
+
+429 berarti dibatasi sementara; pipeline menunggu dan mencoba lagi. **403 berarti akses ditolak** (sistem deteksi robot arXiv, kadang karena proxy yang dipakai bersama). Jangan mengulang terus-menerus dan jangan berganti jaringan untuk menembusnya. Pilihannya:
+
+1. Buka `https://export.arxiv.org/api/query?search_query=cat:cs.LG&max_results=1` di browser. Jika tampil Access Denied, tunggu, atau hubungi dukungan arXiv dengan menyebut alamat IP Anda.
+2. Pakai jalur tanpa API: unduh snapshot Kaggle yang lebih baru dari yang sudah ada, lalu jalankan `scripts\run_monthly.ps1 -Snapshot "LOKASI\arxiv-metadata-oai-snapshot.json"` (uji coba), dan tambahkan `-Publish` jika hasilnya wajar. Alur selanjutnya (topik, database, agregasi, Firebase) sama persis.
+
 ## Gerbang pemeriksaan (proses berhenti jika gagal)
 
 | Gerbang | Arti jika gagal |

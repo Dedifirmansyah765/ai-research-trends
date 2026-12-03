@@ -53,6 +53,10 @@ def make_http_get(session=None, retries=8, sleep=time.sleep, log=None):
                 if r.status_code == 200:
                     return r.text
                 err = f"HTTP {r.status_code}"
+                if r.status_code == 403:
+                    raise ArxivError("HTTP 403: akses ditolak arXiv (bukan pembatasan sementara 429). Jangan diulang terus-menerus. "
+                                     "Cek alamat API di browser; jika muncul halaman Access Denied, tunggu atau hubungi dukungan arXiv "
+                                     "dengan menyebut alamat IP Anda. Alternatif tanpa API: jalankan dengan --snapshot dan berkas snapshot Kaggle.")
                 if r.status_code not in (429, 500, 502, 503, 504):
                     raise ArxivError(err)
                 ra = (getattr(r, "headers", None) or {}).get("Retry-After", "")

@@ -23,6 +23,7 @@ for _sub in ("ingestion", "topic_model", "storage", "aggregation", "publish"):
     sys.path.insert(0, os.path.join(HERE, _sub))
 import arxiv_fetch as F  # noqa: E402
 import assign_topics as T  # noqa: E402
+import snapshot_fetch as SN  # noqa: E402
 import build_update as BU  # noqa: E402
 import series as SE  # noqa: E402
 import sqlite_store as ST  # noqa: E402
@@ -77,11 +78,14 @@ def run(a, deps=None):
     # 2: ambil artikel baru
     since = dt.datetime.strptime(a.since, "%Y-%m-%d") if a.since else F.watermark(db, a.overlap_days)
     until = dt.datetime.strptime(a.until, "%Y-%m-%d") if a.until else deps.get("now", dt.datetime.utcnow().replace(second=0, microsecond=0))
+    snap = getattr(a, "snapshot", None)
+    if snap and "fetch" not in deps:
+        deps = dict(deps, fetch=lambda s, u: SN.fetch_from_snapshot(snap, s, u, log=log))
     fetch = deps.get("fetch") or (lambda s, u: F.fetch_new(
         s, u, F.make_http_get(retries=a.retries, log=log), F.RateLimiter(3.0), page=a.page_size,
         cache_dir=os.path.join(a.work_dir, "fetch_cache")))
     recs = fetch(since, until)
-    log(f"arXiv mengembalikan {len(recs)} artikel AI untuk {since:%Y-%m-%d} sampai {until:%Y-%m-%d}")
+    log(f"{'snapshot' if snap else 'arXiv'} mengembalikan {len(recs)} artikel AI untuk {since:%Y-%m-%d} sampai {until:%Y-%m-%d}")
     report["fetched"] = len(recs)
     have = ST.existing_ids(db, [r["id"] for r in recs])
     recs = [r for r in recs if r["id"] not in have]
@@ -200,6 +204,7 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--source", required=True, help="folder berisi arxiv_new.db, CSV, dan model")
     p.add_argument("--work-dir", default="pipeline_runs", help="laporan, cadangan, dan embedding bulanan")
+    p.add_argument("--snapshot", default=None, help="berkas snapshot Kaggle (JSON per baris) sebagai pengganti API arXiv")
     p.add_argument("--since")
     p.add_argument("--until")
     p.add_argument("--overlap-days", type=int, default=3)
@@ -217,6 +222,6 @@ def parse_args(argv=None):
 if __name__ == "__main__":
     try:
         run(parse_args())
-    except PipelineError as e:
+    except (PipelineError, F.ArxivError) as e:
         print("DIBATALKAN:", e)
         sys.exit(2)

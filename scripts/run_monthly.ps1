@@ -9,6 +9,7 @@ param(
     [string]$WorkDir = "D:\S5\Bigdata\pipeline_runs",
     [string]$KeyFile = "D:\secrets\firebase-key.json",
     [string]$DbUrl   = "https://arxiv-topic-trends-default-rtdb.asia-southeast1.firebasedatabase.app",
+    [string]$Snapshot = "",
     [switch]$Publish
 )
 
@@ -20,6 +21,7 @@ New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 $version = "arXiv Dataset (Kaggle v312, downloaded 2026-11-21) + arXiv API through " + (Get-Date -Format "yyyy-MM-dd")
 $cmd = @("$root\data-pipeline\monthly_update.py", "--source", $Source, "--work-dir", $WorkDir,
          "--confirm-backup", "--dataset-version", $version)
+if ($Snapshot) { $cmd += @("--snapshot", $Snapshot) }
 if ($Publish) { $cmd += "--publish" } else { $cmd += "--dry-run" }
 
 $log = Join-Path $WorkDir ("run_{0:yyyyMMdd_HHmmss}.log" -f (Get-Date))
