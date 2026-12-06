@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { useI18n } from '../../i18n'
 import { useNode } from '../../hooks/useNode'
 import type { Metadata } from '../../types'
+import { useCoverage } from '../../hooks/useCoverage'
 import { REFS, TXT } from './content'
 
 function Defs({ items }: { items: string[][] }) {
@@ -12,6 +13,8 @@ function Defs({ items }: { items: string[][] }) {
 
 export default function About() {
   const { lang } = useI18n()
+  const cov = useCoverage()
+  const fill = (s: string) => s.replace('{y}', String(cov.partialYear ?? cov.year ?? '')).replace('{m}', cov.monthLong || '…').replace('{noise}', String(cov.noisePct ?? '…'))
   const T = TXT[lang]
   const loc = lang === 'id' ? 'id-ID' : 'en-US'
   const m = useNode<Metadata>('public/metadata').data
@@ -37,7 +40,7 @@ export default function About() {
       <H id="a7">{T.fcH}</H><P>{T.fcIntro}</P><Defs items={T.fc} />
       <H id="a8">{T.evH}</H><Defs items={T.ev} />
       <H id="a8b">{T.qualH}</H><P>{T.qualIntro}</P><Defs items={T.qual} />
-      <H id="a9">{T.limH}</H><ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-slate2 dark:text-slate-300">{T.lim.map((x) => <li key={x}>{x}</li>)}</ul>
+      <H id="a9">{T.limH}</H><ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-slate2 dark:text-slate-300">{T.lim.map((x) => <li key={x}>{fill(x)}</li>)}</ul>
       {meta.length > 0 && (<><H id="a10">{T.trH}</H><Defs items={meta} /></>)}
       <H id="a11">{T.refH}</H>
       <ul className="mt-3 space-y-2 text-sm">{REFS.map(([txt, url]) => <li key={url}>{txt} <a href={url} target="_blank" rel="noreferrer" className="break-all text-brand hover:underline dark:text-brand-light">{url}</a></li>)}</ul>

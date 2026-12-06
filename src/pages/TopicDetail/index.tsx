@@ -5,11 +5,13 @@ import { useI18n } from '../../i18n'
 import { useNode } from '../../hooks/useNode'
 import GrowthChart, { type YearPoint } from '../../components/charts/GrowthChart'
 import { MomentumChip, topicName } from '../../components/topics/parts'
+import { useCoverage } from '../../hooks/useCoverage'
 import type { TopicDetail as Detail, TopicExample, TopicIndexItem } from '../../types'
 
 export default function TopicDetail() {
   const { id = '' } = useParams()
   const { t, lang } = useI18n()
+  const cov = useCoverage()
   const idx = useNode<TopicIndexItem>(`public/topic_index/${id}`)
   const det = useNode<Detail>(`public/topic_details/${id}`)
   const ex = useNode<TopicExample[]>(`public/topic_examples/${id}`)
@@ -19,9 +21,9 @@ export default function TopicDetail() {
     const yrs = Object.keys(y).map(Number)
     if (!yrs.length) return []
     const out: YearPoint[] = []
-    for (let k = Math.min(...yrs); k <= 2026; k++) out.push({ year: String(k), n: y[String(k)] ?? 0, partial: k === 2026 })
+    for (let k = Math.min(...yrs); k <= (cov.year ?? Math.max(...yrs)); k++) out.push({ year: String(k), n: y[String(k)] ?? 0, partial: k === cov.partialYear })
     return out
-  }, [det.data])
+  }, [det.data, cov.year, cov.partialYear])
   const loc = lang === 'id' ? 'id-ID' : 'en-US'
   const m = det.data?.momentum
   const Stat = ({ label, value }: { label: string; value: string }) => (
@@ -45,9 +47,9 @@ export default function TopicDetail() {
             {m?.share_change_pp != null && m.direction !== 'insufficient_data' && <Stat label={t('topic.shareChange')} value={`${m.share_change_pp > 0 ? '+' : ''}${m.share_change_pp.toFixed(2)} pp`} />}
           </dl>
           <div className="mt-4"><span className="mr-2 text-sm text-slate2">{t('topic.momentum')}:</span><MomentumChip m={it.momentum} /></div>
-          <p className="mt-2 max-w-2xl text-sm text-slate2 dark:text-slate-400">{t('topic.shareNote')}</p>
+          <p className="mt-2 max-w-2xl text-sm text-slate2 dark:text-slate-400">{t('topic.shareNote', { w: cov.windowRecent })}</p>
           <section className="mt-8" aria-labelledby="yr"><h2 id="yr" className="text-xl font-semibold">{t('topic.yearly')}</h2>
-            <div className="mt-3">{points.length ? <GrowthChart data={points} unit={t('growth.articles')} partialLabel={t('growth.partial', { m: '2026-10' })} /> : <p className="text-slate2">{t('state.empty')}</p>}</div></section>
+            <div className="mt-3">{points.length ? <GrowthChart data={points} unit={t('growth.articles')} partialLabel={t('growth.partial', { m: cov.monthYear })} /> : <p className="text-slate2">{t('state.empty')}</p>}</div></section>
           {Array.isArray(ex.data) && ex.data.length > 0 && (
             <section className="mt-8" aria-labelledby="exs"><h2 id="exs" className="text-xl font-semibold">{t('topic.examples')}</h2>
               <p className="mt-1 max-w-3xl text-sm text-slate2 dark:text-slate-400">{t('topic.examplesNote')}</p>

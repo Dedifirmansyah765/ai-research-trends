@@ -3,6 +3,7 @@ export interface Metadata {
   topics_legacy_model?: number; topics_emerging_model?: number
   coverage_start?: number; coverage_end?: string; dataset_version?: string
   last_updated?: string; noise_share_latest_year?: number; schema_version?: number
+  momentum_method?: { window_recent?: string; window_previous?: string }
 }
 export type YearlyStats = Record<string, { ai_articles: number; partial?: boolean }>
 export type Momentum = 'increasing' | 'stable' | 'decreasing' | 'insufficient_data' | 'unknown'

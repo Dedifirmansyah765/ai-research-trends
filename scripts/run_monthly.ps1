@@ -25,5 +25,5 @@ if ($Snapshot) { $cmd += @("--snapshot", $Snapshot) }
 if ($Publish) { $cmd += "--publish" } else { $cmd += "--dry-run" }
 
 $log = Join-Path $WorkDir ("run_{0:yyyyMMdd_HHmmss}.log" -f (Get-Date))
-python @cmd 2>&1 | Tee-Object -FilePath $log
+python @cmd 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log
 exit $LASTEXITCODE

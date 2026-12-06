@@ -6,6 +6,7 @@ import { useNode } from '../../hooks/useNode'
 import { firebaseConfigured } from '../../services/firebase/client'
 import ForecastChart from '../../components/charts/ForecastChart'
 import type { YearlyStats } from '../../types'
+import { useCoverage } from '../../hooks/useCoverage'
 
 type Band = { dasar: number; atas: number; datar: number }
 type Annual = Record<string, number | string | Band>
@@ -23,6 +24,7 @@ function Bar({ v, max }: { v: number; max: number }) {
 
 export default function Forecast() {
   const { t, lang } = useI18n()
+  const cov = useCoverage()
   const loc = lang === 'id' ? 'id-ID' : 'en-US'
   const annual = useNode<Annual>('public/forecasts/annual_forecast')
   const yearly = useNode<YearlyStats>('public/yearly_stats')
@@ -98,7 +100,7 @@ export default function Forecast() {
 
       <section className="mt-12" aria-labelledby="f4"><h2 id="f4" className="text-xl font-semibold">{t('fc.lim.title')}</h2>
         <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-slate2 dark:text-slate-300">
-          {(['fc.lim1', 'fc.lim2', 'fc.lim3', 'fc.lim4'] as Key[]).map((k) => <li key={k}>{t(k)}</li>)}</ul>
+          {(['fc.lim1', 'fc.lim2', 'fc.lim3', 'fc.lim4'] as Key[]).map((k) => <li key={k}>{t(k, { noise: cov.noisePct ?? '…', y: cov.year ?? '' })}</li>)}</ul>
         {val.data && (<div className="mt-4 max-w-3xl text-sm text-slate2 dark:text-slate-400"><p className="font-medium text-navy dark:text-slate-100">{t('fc.val.title')}{lang === 'en' ? ` ${t('fc.val.raw')}` : ''}</p>
           <ul className="mt-1 list-disc space-y-1 pl-5">{['total_ets_galat_1_tahun', 'total_ets_galat_2_tahun', 'peringkat_momentum_top20_tepat', 'arah_naik_turun'].map((k) => typeof val.data![k] === 'string' ? <li key={k}>{val.data![k] as string}</li> : null)}</ul></div>)}
       </section>

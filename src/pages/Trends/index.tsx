@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useI18n, type Key } from '../../i18n'
 import { useNode } from '../../hooks/useNode'
 import { firebaseConfigured } from '../../services/firebase/client'
+import { useCoverage } from '../../hooks/useCoverage'
 import TrendsChart, { type Mode } from '../../components/charts/TrendsChart'
 import type { YearlyStats } from '../../types'
 
@@ -12,6 +13,8 @@ const sel = 'rounded-md border border-slate-300 bg-white px-2 py-1.5 dark:border
 
 export default function Trends() {
   const { t, lang } = useI18n()
+  const cov = useCoverage()
+  const pn = { y: cov.partialYear ?? cov.year ?? '', m: cov.monthLong || '…' }
   const loc = lang === 'id' ? 'id-ID' : 'en-US'
   const { data, loading, error } = useNode<YearlyStats>('public/yearly_stats')
   const [mode, setMode] = useState<Mode>('area')
@@ -61,7 +64,7 @@ export default function Trends() {
           <Stat label={t('tr.biggest')} value={String(big.year)} sub={sgn(big.diff)} />
           <Stat label={t('tr.latest', { y: last.year })} value={last.pct != null ? `${sgn(last.pct, 1)}%` : '–'} />
         </dl>)}
-      <p className="mt-2 text-xs text-slate2 dark:text-slate-400">{t('tr.hlNote')}</p>
+      <p className="mt-2 text-xs text-slate2 dark:text-slate-400">{t('tr.hlNote', pn)}</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <label className="text-sm">{t('tr.from')} <select className={sel} value={lo} onChange={(e) => setFrom(+e.target.value)}>{years.filter((y) => y <= hi).map((y) => <Opt key={y} v={y} />)}</select></label>
@@ -73,8 +76,8 @@ export default function Trends() {
       </div>
       <div className="mt-4">{loading ? <div className="h-[340px] animate-pulse rounded-md bg-slate-200 dark:bg-slate-800" aria-busy="true" />
         : visible.length ? <TrendsChart data={visible.map((r) => ({ year: String(r.year), n: r.n, partial: r.partial }))} mode={mode}
-          unit={t('growth.articles')} partialLabel={t('growth.partial', { m: '2026-10' })} /> : <p className="text-slate2">{t('state.empty')}</p>}</div>
-      {visible.some((r) => r.partial) && <p className="mt-2 text-sm text-slate2 dark:text-slate-400">{t('tr.partialNote')}</p>}
+          unit={t('growth.articles')} partialLabel={t('growth.partial', { m: cov.monthYear })} /> : <p className="text-slate2">{t('state.empty')}</p>}</div>
+      {visible.some((r) => r.partial) && <p className="mt-2 text-sm text-slate2 dark:text-slate-400">{t('tr.partialNote', pn)}</p>}
 
       <section className="mt-10" aria-labelledby="cmp"><h2 id="cmp" className="text-xl font-semibold">{t('tr.compare')}</h2>
         <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -90,7 +93,7 @@ export default function Trends() {
           <thead className="sticky top-0 border-b border-slate-300 bg-mist dark:border-slate-600 dark:bg-navy"><tr><Th k="year" label="tr.col.year" /><Th k="n" label="tr.col.articles" /><Th k="diff" label="tr.col.change" /><Th k="pct" label="tr.col.growth" /></tr></thead>
           <tbody className="divide-y divide-slate-200 tabular-nums dark:divide-slate-700">{sorted.map((r) => (
             <tr key={r.year}><td className="py-2 pr-4">{r.year}{r.partial ? ' *' : ''}</td><td className="pr-4">{n(r.n)}</td><td className="pr-4">{sgn(r.diff)}</td><td>{r.pct != null ? `${sgn(r.pct, 1)}%` : '–'}</td></tr>))}</tbody></table></div>
-        <p className="mt-2 text-xs text-slate2 dark:text-slate-400">* {t('tr.partialNote')}</p>
+        <p className="mt-2 text-xs text-slate2 dark:text-slate-400">* {t('tr.partialNote', pn)}</p>
       </section>
     </div>
   )
