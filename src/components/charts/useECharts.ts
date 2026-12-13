@@ -1,23 +1,26 @@
 import { useEffect, useRef } from 'react'
-import * as echarts from 'echarts/core'
-import { BarChart, LineChart } from 'echarts/charts'
-import { DataZoomComponent, GridComponent, LegendComponent, MarkAreaComponent, TooltipComponent } from 'echarts/components'
-import { CanvasRenderer } from 'echarts/renderers'
-import type { EChartsCoreOption } from 'echarts/core'
+import type { ECharts, EChartsCoreOption } from 'echarts/core'
 
-echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkAreaComponent, CanvasRenderer])
+// ECharts (sekitar 360 KB) dimuat saat grafik pertama kali dibutuhkan, bukan saat halaman dibuka,
+// supaya teks dan angka ringkasan tampil lebih dulu. Wadah grafik punya tinggi tetap, jadi tidak ada pergeseran tata letak.
+const load = () => import('./echartsSetup').then((m) => m.default)
 
 export function useECharts(option: EChartsCoreOption | null, dark: boolean) {
   const el = useRef<HTMLDivElement>(null)
-  const chart = useRef<echarts.ECharts | null>(null)
   useEffect(() => {
     if (!el.current || !option) return
-    chart.current?.dispose()
-    const c = (chart.current = echarts.init(el.current, dark ? 'dark' : undefined, { renderer: 'canvas' }))
-    c.setOption({ backgroundColor: 'transparent', ...option })
-    const ro = new ResizeObserver(() => c.resize())
-    ro.observe(el.current)
-    return () => { ro.disconnect(); c.dispose() }
+    const node = el.current
+    let alive = true
+    let chart: ECharts | undefined
+    let ro: ResizeObserver | undefined
+    load().then((echarts) => {
+      if (!alive) return
+      chart = echarts.init(node, dark ? 'dark' : undefined, { renderer: 'canvas' })
+      chart.setOption({ backgroundColor: 'transparent', ...option })
+      ro = new ResizeObserver(() => chart?.resize())
+      ro.observe(node)
+    })
+    return () => { alive = false; ro?.disconnect(); chart?.dispose() }
   }, [option, dark])
   return el
 }
